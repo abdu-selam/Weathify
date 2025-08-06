@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class='dark'>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,7 @@
   <!-- Canonical -->
   <link rel="canonical" href="https://weathify.com">
   <meta name="theme-color" content="#4285f4">
-  
+
   <!-- Favicons (Good as-is) -->
   <link rel="shortcut icon" type="image/x-icon" href="/assets/favicons/favicon.png">
   <link rel="icon" href="/assets/favicons/favicon.svg" type="image/svg+xml">
@@ -38,7 +38,79 @@
 <body>
   <div class="loader"></div>
   <div id="app">
-
+    <header class="header">
+      <section class="hero">
+        <div class="logo">
+          <img src="/assets/images/logo-dark.png" alt="Logo of weathify"
+          class="logo-img active">
+          <img src="/assets/images/logo-light.png" alt="Logo of weathify" class="logo-img">
+        </div>
+        <h1 class="hero-header">Weathify</h1>
+        <p class="hero-description">
+          Get hyper-local weather forecasts, hourly/daily predictions, and automatic location detection.
+        </p>
+        <h2 class="hero-slogan">Plan Your Day With Precision</h2>
+        <time class="time" datetime="12:00">12:00 <span class="indicator">PM</span></time>
+        <p class="hero-day">
+          Today is Monday
+        </p>
+      </section>
+      <div class="cards">
+        <ul class="cards-list">
+          <li class="item">
+            <a href="" class="link">
+              <img src="/assets/images/today.png" alt="icon representation for today's weather">
+              <p class="text">
+                Today's Weather
+              </p>
+            </a>
+          </li>
+          <li class="item">
+            <a href="" class="link">
+              <img src="/assets/images/hourly.png" alt="icon representation for
+              hourly weather forecast">
+              <p class="text">
+                Hourly Weather Forecast
+              </p>
+            </a>
+          </li>
+          <li class="item">
+            <a href="" class="link">
+              <img src="/assets/images/daily.png" alt="icon representation for
+              daily weather forecast">
+              <p class="text">
+                Daily Weather Forecast
+              </p>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="menu">
+        <div class="menu-btn"></div>
+        <nav class="main-nav">
+          <ul class="menu-items">
+            <li class="items">
+              <a href="/#app" class="link">Home</a>
+            </li>
+            <li class="items">
+              <a href="" class="link">Today's weather</a>
+            </li>
+            <li class="items">
+              <a href="" class="link">Weather condition</a>
+            </li>
+            <li class="items">
+              <a href="" class="link">Hourly Forecast </a>
+            </li>
+            <li class="items">
+              <a href="" class="link">Daily Forecast</a>
+            </li>
+            <li class="items">
+              <a href="" class="link">Weather Terms</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
   </div>
 </body>
 </html>

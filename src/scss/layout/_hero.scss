@@ -1,0 +1,48 @@
+@use '../abstract' as *;
+@use '../components' as *;
+
+.hero {
+  width: 100vw;
+  height: max-content;
+  padding-block: toRem(5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: toRem(5);
+  
+  .logo {
+    width: 25vw;
+    height: 25vw;
+    margin: auto;
+    position: relative;
+    
+    &-img {
+      width: 100%;
+      height: auto;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    
+    .active {
+      opacity: 1;
+    }
+  }
+  
+  &-header {
+    font-size: toRem(32);
+    text-align: center;
+  }
+  
+  &-description {
+    width: 70%;
+    text-align: center;
+  }
+  
+  &-slogan {
+    font-size: toRem(24);
+    text-align: center;
+  }
+  
+  @include time;
+}

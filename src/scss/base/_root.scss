@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use '../abstract' as *;
+
+/* RESETS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #{map.get($dark, primary)};
+  --secondary-color: #{map.get($dark, secondary)};
+  --text-color: #{map.get($dark, text)};
+  --back-color: #{map.get($dark, back)};
+  --glass-color: #{map.get($dark, glass)};
+}
+
+:root.light {
+  --primary-color: #{map.get($light, primary)};
+  --secondary-color: #{map.get($light, secondary)};
+  --text-color: #{map.get($light, text)};
+  --back-color: #{map.get($light, back)};
+  --glass-color: #{map.get($light, glass)};
+}
+
+body {
+  background: var(--back-color);
+}
+
+h1 {
+  color: var(--primary-color);
+}
+
+h2 {
+  color: var(--secondary-color);
+}
+
+p,a,a:visited,a:focus {
+  color: var(--text-color);
+}
