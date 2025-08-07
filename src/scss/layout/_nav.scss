@@ -1,0 +1,86 @@
+@use '../abstract' as *;
+
+.main-nav {
+  width: 60vw;
+  height: max-content;
+  background: var(--nav-back);
+  border: toRem(1) solid var(--text-color);
+  border-radius: toRem(8);
+  position: fixed;
+  top: toRem(5);
+  right: toRem(5);
+  overflow: hidden;
+  display: none;
+  
+  .theme-toggler {
+    width: 100%;
+    padding-block: toRem(4);
+    padding-left: toRem(5);
+    background: var(--back-color);
+    
+    .container {
+      width: toRem(38);
+      height: toRem(20);
+      border: toRem(1) solid var(--text-color);
+      border-radius: toRem(10);
+      background: var(--toggle-back);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      
+      .indicator {
+        width: toRem(18);
+        height: toRem(18);
+        background: var(--back-color);
+        border-radius: 50%;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      
+      img {
+        width: toRem(18);
+        height: toRem(18);
+        margin: toRem(0.5) 0 0 toRem(0.5);
+        border-radius: 50%;
+        filter: invert(100%);
+      }
+      
+      .current {
+        opacity: 0;
+      }
+    }
+  }
+  
+  .menu-items {
+    list-style: none;
+    padding: 0 toRem(5);
+    
+    .items {
+      width: 100%;
+      padding-top: toRem(8.5);
+      font-size: toRem(18);
+      position: relative;
+      
+      &:first-child {
+        padding-top: toRem(7);
+      }
+      
+      &::after {
+        content: '';
+        width: 100%;
+        height: toRem(0.5);
+        background: var(--text-color);
+        opacity: 0.7;
+        position: absolute;
+        left: 0;
+        bottom: toRem(-1.5);
+      }
+      
+      &:last-child::after {
+        background: none;
+      }
+    }
+  }
+}

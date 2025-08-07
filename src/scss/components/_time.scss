@@ -3,7 +3,8 @@
 @mixin time {
   .time {
     width: max-content;
-    padding: toRem(1) toRem(4);
+    padding: toRem(2) toRem(4) toRem(1);
+    font-size: toRem(14);
     border: toRem(1.5) solid var(--primary-color);
     color: var(--secondary-color);
     border-radius: toRem(10);

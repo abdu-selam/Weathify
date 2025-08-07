@@ -1,0 +1,33 @@
+@use '../abstract' as *;
+
+@mixin menu {
+  .menu-btn {
+    width: toRem(19);
+    height: toRem(2);
+    background: var(--text-color);
+    position: fixed;
+    top: toRem(16);
+    right: toRem(10);
+    z-index: 9999;
+    
+    &::before,&::after {
+      --deg: 45deg;
+      --move: #{toRem(-5)};
+      content: '';
+      @extend .menu-btn;
+      transform: translateY(var(--move));
+      animation: 0.3s forwards;
+      transform-origin: center;
+    }
+    
+    &::after {
+      --move: #{toRem(5)};
+      --deg: -45deg;
+    }
+  }
+  
+  .opened {
+    background: rgba(0,0,0,0);
+    transition: background 0.1s;
+  }
+}

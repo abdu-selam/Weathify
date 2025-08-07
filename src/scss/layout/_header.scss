@@ -1,0 +1,18 @@
+@use '../components' as *;
+
+.header {
+  
+  .cards-list {
+    width: 62vw;
+    height: 60vw;
+    margin: 1rem auto;
+    position: relative;
+    list-style: none;
+    
+    @include header-card(item1,18%,0);
+    @include header-card(item2,2%,45%);
+    @include header-card(item3,50%,30%);
+  }
+  
+  @include menu;
+}

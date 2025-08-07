@@ -1,0 +1,11 @@
+@keyframes menu-open {
+  to {
+    transform: rotate(var(--deg));
+  }
+}
+
+@keyframes menu-close {
+  to {
+    transform: translateY(var(--move));
+  }
+}

@@ -1,0 +1,34 @@
+@use '../abstract' as *;
+
+@mixin header-card($class,$x,$y) {
+  .#{$class} {
+    width: 26vw;
+    height: 33vw;
+    background: var(--glass-color);
+    border-radius: 12%;
+    position: absolute;
+    top: $y;
+    left: $x;
+    transition: transform 0.5s;
+    
+    img {
+      width: 60%;
+      display: block;
+      height: auto;
+      margin: toRem(10) auto;
+      border-radius: 50%;
+    }
+    
+    .text {
+      width: 80%;
+      margin: toRem(10) auto;
+      text-align: center;
+      color: var(--secondary-color);
+      font-size: toRem(12);
+    }
+    
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
