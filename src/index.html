@@ -22,8 +22,6 @@
   <meta name="twitter:description" content="Get hyper-local weather forecasts, hourly/daily predictions, and automatic location detection. Plan your day with precision!">
   <meta name="twitter:image" content="https://weathify.com/assets/images/social-preview.jpg">
 
-  <link rel="preload" href="/assets/loader.css" as="style">
-
   <!-- Canonical -->
   <link rel="canonical" href="https://weathify.com">
   <meta name="theme-color" content="#4285f4">
@@ -33,10 +31,86 @@
   <link rel="icon" href="/assets/favicons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
 
+  <!-- Loading animation -->
+  <style>
+    .loader {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: rgb(214,232,250);
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+    }
+
+    .loader-animator,
+    .loader-animator::before,
+    .loader-animator::after {
+      width: calc(10vw + 6px);
+      height: calc(10vw + 6px);
+      border-radius: 50%;
+      background: rgba(0,85,130,0.3);
+    }
+    
+    .loader-animator {
+      position: relative;
+      animation: spin 2s linear infinite;
+    }
+    
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    .loader-animator::before,
+    .loader-animator::after {
+      content: '';
+      background: conic-gradient(
+        rgb(0,85,130) 0% 30%,
+        rgba(0,0,0,0) 30% 100%
+      );
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    
+    .loader-animator::after {
+      width: 10vw;
+      height: 10vw;
+      background: rgb(214,232,250);
+      top: 3px;
+      left: 3px;
+      z-index: 999;
+    }
+    
+    .loader img {
+      width: 10vw;
+      height: 10vw;
+      opacity: 0.1;
+      position: fixed;
+      top: 50vh;
+      left: 50vw;
+      transform: translate(-50%,-50%);
+      animation: transparency 1s linear infinite alternate;
+    }
+    
+    @keyframes transparency {
+      to {
+        opacity: 0.6;
+      }
+    }
+  </style>
+
   <script type="module" src="/scripts/app.js"></script>
 </head>
 <body>
-  <div class="loader"></div>
+  <div class="loader">
+    <div class="loader-animator"></div> 
+    <img src="/assets/images/logo-loading.png" alt="loading image">
+  </div>
   <div id="app">
     <header class="header">
       <section class="hero">
@@ -58,7 +132,7 @@
       <div class="cards">
         <ul class="cards-list">
           <li class="item1">
-            <a href="" class="link">
+            <a href="#today-weather" class="link">
               <img src="/assets/gif/today-weather.gif" alt="icon representation for today's weather">
               <p class="text">
                 Today's Weather
@@ -66,7 +140,7 @@
             </a>
           </li>
           <li class="item2">
-            <a href="" class="link">
+            <a href="#hourly-forecast" class="link">
               <img src="/assets/gif/hourly-forecast.gif" alt="icon representation for
               hourly weather forecast">
               <p class="text">
@@ -75,7 +149,7 @@
             </a>
           </li>
           <li class="item3">
-            <a href="" class="link">
+            <a href="#daily-forecast" class="link">
               <img src="/assets/gif/daily-forecast.gif" alt="icon representation for
               daily weather forecast">
               <p class="text">
@@ -104,19 +178,19 @@
               <a href="/#app" class="link">Home</a>
             </li>
             <li class="items">
-              <a href="" class="link">Today's weather</a>
+              <a href="#today-weather" class="link">Today's weather</a>
             </li>
             <li class="items">
-              <a href="" class="link">Weather condition</a>
+              <a href="#weather-condition" class="link">Weather condition</a>
             </li>
             <li class="items">
-              <a href="" class="link">Hourly Forecast </a>
+              <a href="#hourly-forecast" class="link">Hourly Forecast </a>
             </li>
             <li class="items">
-              <a href="" class="link">Daily Forecast</a>
+              <a href="#daily-forecast" class="link">Daily Forecast</a>
             </li>
             <li class="items">
-              <a href="" class="link">Weather Terms</a>
+              <a href="/pages/weather-terms.html" class="link">Weather Terms</a>
             </li>
           </ul>
         </nav>
