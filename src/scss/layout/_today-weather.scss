@@ -1,0 +1,104 @@
+@use '../abstract' as *;
+@use '../components' as *;
+
+.weather {
+  width: 100vw;
+  height: max-content;
+  margin-block: toRem(10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: toRem(8);
+  
+  &-heading {
+    text-align: center;
+    border-bottom: toRem(3) solid var(--text-color);
+  }
+  
+  &-card {
+    width: 67vw;
+    height: 67vw;
+    border-radius: 7%;
+    background: var(--glass-color);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    align-content: auto;
+    
+    .temprature {
+      width: 100%;
+      grid-column: 1/3;
+      font-size: 30vw;
+      text-align: center;
+      font-family: 'Kingthings Exeter';
+      color: var(--text-color);
+    }
+    
+    .img {
+      width: 100%;
+      display: grid;
+      place-items: center;
+      
+      img {
+        width: 50%;
+        height: auto;
+        border-radius: 50%;
+      }
+    }
+    
+    .unit-togglers {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: toRem(5);
+      align-items: center;
+      
+      .unit-btn {
+        @include btn;
+      }
+    }
+    
+    .city {
+      height: 100%;
+      grid-column: 1/3;
+      display: grid;
+      place-content: center;
+      font-size: toRem(20);
+    }
+  }
+  
+  &-suggestion {
+    .title {
+      width: 100%;
+      text-align: center;
+      color: var(--primary-color);
+    }
+    
+    .suggestion {
+      width: 70%;
+      text-align: center;
+      margin-inline: auto;
+    }
+  }
+  
+  &-condition {
+    width: 75vw;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: toRem(10);
+    
+    .card {
+      @include conditions-card;
+    }
+  }
+}

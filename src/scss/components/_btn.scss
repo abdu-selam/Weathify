@@ -1,0 +1,22 @@
+@use '../abstract' as *;
+
+@mixin btn-hover {
+  box-shadow: 0 0 toRem(10) var(--secondary-color);
+  border: toRem(1) solid var(--secondary-color);
+  transform: scale(1.03);
+}
+
+@mixin btn {
+  padding: toRem(1) toRem(7);
+  border-radius: toRem(8);
+  border: none;
+  background: var(--primary-color);
+  color: var(--text-color);
+  font-size: toRem(18);
+  text-align: center;
+  transition: 0.1s;
+  
+  &:hover {
+    @include btn-hover;
+  }
+}

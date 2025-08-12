@@ -28,6 +28,10 @@
   --toggle-back: #{darken(map.get($light, back),20%)};
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--back-color);
 }
@@ -54,4 +58,8 @@ p,a,a:visited,a:focus {
 
 time {
   font-family: virgo;
+}
+
+button {
+  font-family: 'Kingthings Exeter';
 }
