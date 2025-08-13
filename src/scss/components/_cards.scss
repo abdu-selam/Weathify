@@ -75,3 +75,59 @@
     }
   }
 }
+
+@mixin hourly-card {
+  .card {
+    width: max-content;
+    height: max-content;
+    margin-block: toRem(10);
+    padding: toRem(10) toRem(5);
+    background: var(--glass-color);
+    border-radius: toRem(8) toRem(8) 0 0;
+    border-bottom: toRem(3) solid var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(7);
+    filter: drop-shadow(0 0 toRem(5) var(--primary-color));
+    
+    .time {
+      text-align: center;
+      color: var(--primary-color);
+    }
+    
+    .temp {
+      column-count: 3;
+      column-rule: toRem(1) solid var(--text-color);
+      
+      div {
+        text-align: center;
+        color: var(--text-color);
+        font-family: 'Kingthings Exeter';
+      }
+    }
+    
+    .condition {
+      display: flex;
+      gap: toRem(3);
+      
+      .icon {
+        width: toRem(20);
+        
+        img {
+          width: 100%;
+          border-radius: 50%;
+        }
+      }
+      
+      .type {
+        font-family: 'Kingthings Exeter';
+        color: var(--text-color);
+      }
+    }
+    
+    .precipitation {
+      text-align: center;
+    }
+  }
+}
