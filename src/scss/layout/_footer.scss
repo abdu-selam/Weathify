@@ -1,0 +1,109 @@
+@use '../abstract' as *;
+
+.foot {
+  width: 100vw;
+  height: max-content;
+  background: var(--primary-color);
+  padding-block: toRem(15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: toRem(25);
+
+  .credit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(10);
+
+    .title {
+      text-align: center;
+      font-family: 'Kingthings Exeter';
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(5);
+
+      .item {
+        text-align: center;
+        color: var(--text-color);
+      }
+    }
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(10);
+
+    .items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: toRem(5);
+
+      .item {
+        width: toRem(30);
+        height: toRem(30);
+        padding: toRem(1);
+        border-radius: 50%;
+        background: var(--text-color);
+        position: relative;
+
+        .link {
+          transition: 0.1s;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          inset: 0;
+
+          img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            transition: 0.1s;
+          }
+
+          .light {
+            filter: invert(100%);
+          }
+
+          &:hover {
+            background: var(--primary-color);
+
+            img {
+              width: 102%;
+              filter: invert(100%);
+            }
+
+            .light {
+              filter: invert(0%);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .other {
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(5);
+
+      .item {
+        text-align: center;
+
+        .link {
+          color: var(--back-color);
+        }
+      }
+    }
+  }
+}

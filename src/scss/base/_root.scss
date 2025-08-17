@@ -56,10 +56,18 @@ p,a,a:visited,a:focus {
   text-decoration: none;
 }
 
+a:hover {
+  opacity: 0.8;
+}
+
 time {
   font-family: virgo;
 }
 
 button {
   font-family: 'Kingthings Exeter';
+}
+
+ul {
+  list-style-type: none;
 }
