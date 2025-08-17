@@ -28,6 +28,7 @@
       justify-content: space-between;
       align-items: flex-start;
       position: relative;
+      overflow: hidden;
       
       .indicator {
         width: toRem(18);
@@ -37,9 +38,16 @@
         position: absolute;
         left: 0;
         top: 0;
+        transition: 0.3s;
+        transform: translateX(0%);
       }
       
-      img {
+      .right {
+        left: 100%;
+        transform: translateX(-100%);
+      }
+      
+      .img {
         width: toRem(18);
         height: toRem(18);
         margin: toRem(0.5) 0 0 toRem(0.5);

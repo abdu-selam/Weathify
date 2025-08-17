@@ -1,10 +1,12 @@
+@use 'sass:math';
+
 // colors
 $dark : (
   'primary': rgb(0,127,194),
   'secondary': rgb(72,202,228),
-  'text': rgb(255,255,255),
+  'text': rgb(214,232,250),
   'back': rgb(18,18,18),
-  'glass': rgba(255,255,255,0.1)
+  'glass': rgba(214,232,250,0.15)
 );
 
 $light : (
@@ -12,5 +14,10 @@ $light : (
   'secondary': rgb(0,127,194),
   'text': rgb(18,18,18),
   'back': rgb(214,232,250),
-  'glass': rgba(0,0,0,0.1)
+  'glass': rgba(0,0,0,0.15)
+);
+
+// sizes 
+$size : (
+  'max-card': #{(math.div(2,3) * 50) + 50}vw
 );

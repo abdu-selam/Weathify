@@ -16,7 +16,6 @@
       content: '';
       @extend .menu-btn;
       transform: translateY(var(--move));
-      animation: 0.3s forwards;
       transform-origin: center;
     }
     
@@ -29,5 +28,9 @@
   .opened {
     background: rgba(0,0,0,0);
     transition: background 0.1s;
+    
+    &::before,&::after {
+      animation: menu-btn 0.3s forwards;
+    }
   }
 }

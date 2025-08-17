@@ -1,11 +1,38 @@
-@keyframes menu-open {
+@keyframes menu-btn {
   to {
     transform: rotate(var(--deg));
   }
 }
 
-@keyframes menu-close {
+@keyframes daily-max-open {
+  from {
+    transform: perspective(500px) rotateY(90deg) scaleY(0);
+  }
   to {
-    transform: translateY(var(--move));
+    transform: perspective(500px) rotateY(360deg) scaleY(1);
+  }
+}
+
+@keyframes daily-min-close {
+  to {
+    transform: perspective(500px) rotateY(90deg) scaleY(0);
+  }
+}
+
+@keyframes daily-max-close {
+  from {
+    transform: perspective(500px) rotateY(360deg) scaleY(1);
+  }
+  to {
+    transform: perspective(500px) rotateY(90deg) scaleY(0);
+  }
+}
+
+@keyframes daily-min-open {
+  from {
+    transform: perspective(500px) rotateY(90deg) scaleY(90);
+  }
+  to {
+    transform: perspective(500px) rotateY(0deg) scaleY(1);
   }
 }

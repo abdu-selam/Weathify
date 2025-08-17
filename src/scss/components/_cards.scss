@@ -1,5 +1,6 @@
 @use '../abstract' as *;
 @use 'btn' as *;
+@use 'sass:map';
 
 @mixin header-card($class,$x,$y) {
   .#{$class} {
@@ -89,7 +90,6 @@
     flex-direction: column;
     align-items: center;
     gap: toRem(7);
-    filter: drop-shadow(0 0 toRem(5) var(--primary-color));
     
     .time {
       text-align: center;
@@ -129,5 +129,276 @@
     .precipitation {
       text-align: center;
     }
+  }
+}
+
+@mixin daily-min {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: toRem(4);
+  animation: 1s forwards;
+  
+  .date {
+    width: max-content;
+    padding: toRem(1) toRem(2) toRem(1) toRem(12);
+    background: var(--primary-color);
+    color: var(--text-color);
+    
+    .day {
+      display: inline-block;
+      margin-right: toRem(3);
+      font-size: toRem(12);
+    }
+    
+    .time {
+      display: inline-block;
+      font-size: toRem(10);
+    }
+  }
+  
+  .rect {
+    width: max-content;
+    padding: toRem(5) toRem(3);
+    display: flex;
+    flex-direction: column;
+    gap: toRem(5);
+    background: var(--glass-color);
+    border-radius: toRem(8);
+    
+    .condition {
+      align-self: flex-start;
+      width: max-content;
+      column-count: 2;
+      column-gap: toRem(2) solid transparent;
+      color: var(--text-color);
+      font-family: 'Kingthings Exeter';
+      
+      .type {
+        width: max-content;
+        display: grid;
+        place-content: center;
+      }
+      
+      .icon {
+        width: toRem(16);
+        height: toRem(16);
+        border-radius: 50%;
+      }
+    }
+    
+    .temp {
+      width: max-content;
+      align-self: center;
+      column-count: 2;
+      column-gap: toRem(2) solid var(--text-color);
+      color: var(--primary-color);
+    }
+    
+    .sun {
+      align-self: center;
+      display: flex;
+      gap: toRem(10);
+      
+      &-state {
+        width: max-content;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(2);
+        align-items: center;
+      }
+      
+      .time {
+        font-size: toRem(10);
+        color: var(--text-color);
+      }
+    }
+    
+    .precipitation {
+      width: 80%;
+      text-align: center;
+    }
+    
+    .more {
+      align-self: flex-end;
+      @include btn;
+    }
+  }
+}
+
+@mixin max-temp {
+  .main {
+    width: calc((#{map.get($size,max-card)} * 2 / 3) - toRem(10));
+    font-size: calc(#{map.get($size,max-card)} / 4);
+    text-align: left;
+  }
+  
+  .support {
+    width: max-content;
+    column-count: 2;
+    column-rule: toRem(2) solid var(--primary-color);
+    
+    .temp {
+      width: max-content;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: toRem(5);
+      
+      .title {
+        color: var(--primary-color);
+        text-align: center;
+        font-size: toRem(18);
+      }
+      
+      .value {
+        font-size: toRem(22);
+        text-align: center;
+        font-family: 'Kingthings Exeter';
+      }
+    }
+  }
+}
+
+@mixin max-card($type) {
+  height: calc((#{map.get($size,max-card)} / 3) - toRem(7.5));
+  width: calc((#{map.get($size,max-card)} / 3) - toRem(7.5));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: toRem(3);
+  background: var(--glass-color);
+  border-radius: toRem(7);
+  font-family: 'Kingthings Exeter';
+  border: toRem(0.3) solid var(--primary-color);
+  
+  @if $type == 'card1' {
+    .value {
+      font-size: toRem(40);
+      text-align: center;
+      
+      .sign {
+        font-size: toRem(18);
+      }
+    }
+  } @else if $type == 'card2' {
+    .time {
+      text-align: center;
+      font-size: toRem(10);
+    }
+  } @else {
+    .direction {
+      text-align: center;
+      font-size: toRem(12);
+    }
+  }
+  
+  @if $type != 'card1' {
+    .icon {
+      width: 40%;
+      border-radius: 50%;
+    }
+  }
+  
+  .type {
+    width: 80%;
+    text-align: center;
+    color: var(--secondary-color);
+  }
+}
+
+@mixin daily-max {
+  width: #{map.get($size,max-card)};
+  height: max-content;
+  padding: toRem(10) toRem(5);
+  display: flex;
+  flex-direction: column;
+  gap: toRem(8);
+  border: toRem(1) solid var(--text-color);
+  background: var(--glass-color);
+  border-radius: toRem(10);
+  color: var(--text-color);
+  transform-style: preserve-3D;
+  animation: 1s forwards;
+  
+  .main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: toRem(5);
+    
+    .date {
+      width: max-content;
+      color: var(--primary-color);
+      
+      .time {
+        display: inline-block;
+        font-size: toRem(12);
+      }
+    }
+    
+    .city {
+      text-align: center;
+      font-size: toRem(20);
+      font-family: 'Kingthings Exeter';
+      color: var(--secondary-color);
+    }
+    
+    .icon {
+      width: 33%;
+      
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 50%;
+      }
+    }
+    
+    .condition {
+      text-align: center;
+      font-size: toRem(25);
+      font-family: 'Kingthings Exeter';
+      color: var(--secondary-color);
+    }
+    
+    .temp {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      @include max-temp;
+    }
+  }
+  
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: toRem(5);
+    
+    .card1 {
+      @include max-card('card1');
+    }
+    
+    .card2 {
+      @include max-card('card2');
+    }
+    
+    .card3 {
+      @include max-card('card3');
+    }
+  }
+  
+  .description {
+    width: 100%;
+    padding: toRem(5);
+    text-align: center;
+    font-size: toRem(16);
+    background: var(--glass-color);
+    border-radius: toRem(7);
+    border: toRem(0.3) solid var(--primary-color);
   }
 }
