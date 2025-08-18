@@ -8,13 +8,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: toRem(10);
+  gap: 2vw;
+  
+  @include lg {
+    gap: toRem(10);
+  }
   
   .logo {
     width: 25vw;
     height: 25vw;
     margin: auto;
     position: relative;
+    
+    @include lg {
+      width: toRem(145);
+      height: toRem(145);
+    }
     
     &-img {
       width: 100%;
@@ -30,22 +39,35 @@
   }
   
   &-header {
-    font-size: toRem(32);
+    font-size: 10vw;
     text-align: center;
+    
+    @include lg {
+      font-size: toRem(58);
+    }
   }
   
   &-description {
-    width: 70%;
+    width: min(70vw,toRem(600));
     text-align: center;
+    font-size: min(5vw,toRem(40));
   }
   
   &-slogan {
-    font-size: toRem(24);
+    font-size: 7.5vw;
     text-align: center;
+    
+    @include lg {
+      font-size: toRem(43);
+    }
   }
   
   @include time;
   &-day {
-    font-size: toRem(20);
+    font-size: 6.125vw;
+    
+    @include lg {
+      font-size: toRem(35);
+    }
   }
 }

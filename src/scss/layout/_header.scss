@@ -1,17 +1,41 @@
 @use '../components' as *;
+@use '../abstract' as *;
 
 .header {
+  height: max-content;
+  padding-block: 2vw;
   
-  .cards-list {
-    width: 62vw;
-    height: 60vw;
-    margin: 1rem auto;
-    position: relative;
-    list-style: none;
+  @include lg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vw;
+  }
+  
+  .cards {
     
-    @include header-card(item1,18%,0);
-    @include header-card(item2,2%,45%);
-    @include header-card(item3,50%,30%);
+    @include lg {
+      order: 3;
+    }
+  
+    .cards-list {
+      width: clamp(toRem(198),62vw,toRem(357));
+      height: clamp(toRem(192),60vw,toRem(346));
+      margin: 1rem auto;
+      position: relative;
+      
+      @include lg {
+        width: max-content;
+        height: clamp(toRem(105),33vw,toRem(190));
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: min(3vw,toRem(32));
+      } 
+      
+      @include header-card(item1,18%,0);
+      @include header-card(item2,2%,45%);
+      @include header-card(item3,50%,30%);
+    }
   }
   
   @include menu;

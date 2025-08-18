@@ -12,11 +12,28 @@
   overflow: hidden;
   display: none;
   
+  @include lg {
+    width: max-content;
+    margin-inline: auto;
+    display: block;
+    position: static;
+    background: none;
+    border: none;
+  }
+  
   .theme-toggler {
     width: 100%;
     padding-block: toRem(4);
     padding-left: toRem(5);
     background: var(--back-color);
+    
+    @include lg {
+      width: max-content;
+      position: fixed;
+      top: 2vw;
+      right: 2vw;
+      background: none;
+    }
     
     .container {
       width: toRem(38);
@@ -62,14 +79,23 @@
   }
   
   .menu-items {
-    list-style: none;
     padding: 0 toRem(5);
+    
+    @include lg {
+      display: flex;
+      justify-content: center;
+      gap: toRem(20);
+    }
     
     .items {
       width: 100%;
       padding-top: toRem(8.5);
       font-size: toRem(18);
       position: relative;
+      
+      @include lg {
+        text-align: center;
+      }
       
       &:first-child {
         padding-top: toRem(7);
@@ -84,10 +110,18 @@
         position: absolute;
         left: 0;
         bottom: toRem(-1.5);
+        
+        @include lg {
+          display: none;
+        }
       }
       
       &:last-child::after {
         background: none;
+      }
+      
+      .active {
+        color: var(--primary-color);
       }
     }
   }

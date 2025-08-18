@@ -4,14 +4,18 @@
 
 @mixin header-card($class,$x,$y) {
   .#{$class} {
-    width: 26vw;
-    height: 33vw;
+    width: clamp(toRem(83),26vw,toRem(150));
+    height: clamp(toRem(105),33vw,toRem(190));
     background: var(--glass-color);
     border-radius: 12%;
     position: absolute;
     top: $y;
     left: $x;
     transition: transform 0.5s;
+    
+    @include lg {
+      position: static;
+    }
     
     img {
       width: 60%;

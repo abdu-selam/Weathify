@@ -10,6 +10,10 @@
     right: toRem(10);
     z-index: 9999;
     
+    @include lg {
+      display: none;
+    }
+    
     &::before,&::after {
       --deg: 45deg;
       --move: #{toRem(-5)};
