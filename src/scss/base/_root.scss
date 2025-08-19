@@ -50,6 +50,11 @@ p,a,a:visited,a:focus {
   color: var(--text-color);
   font-family: 'Kingthings Exeter';
   text-decoration: none;
+  font-size: min(5vw,toRem(25));
+  
+  @include lg {
+    font-size: toRem(20);
+  }
 }
 
 a:hover {

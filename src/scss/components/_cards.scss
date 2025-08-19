@@ -41,18 +41,23 @@
 
 @mixin conditions-card {
   width: 100%;
-  padding-block: toRem(10);
-  border-radius: toRem(8);
+  padding-block: min(toRem(22),3vw);
+  border-radius: min(toRem(22),3vw);
   background: var(--glass-color);
   color: var(--text-color);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: toRem(7);
+  gap: min(0.7vw,toRem(16));
   transition: 0.4s;
   
   .title {
     text-align: center;
+    font-size: min(5vw,toRem(20));
+    
+    @include md {
+      font-size: toRem(28);
+    }
   }
   
   .icon {

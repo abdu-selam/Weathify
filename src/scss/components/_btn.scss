@@ -8,11 +8,11 @@
 
 @mixin btn {
   padding: toRem(1) toRem(7);
-  border-radius: toRem(8);
+  border-radius: clamp(toRem(8),2.5vw,toRem(14));
   border: none;
   background: var(--primary-color);
   color: var(--text-color);
-  font-size: toRem(18);
+  font-size: clamp(toRem(18),5.6vw,toRem(30));
   text-align: center;
   transition: 0.1s;
   

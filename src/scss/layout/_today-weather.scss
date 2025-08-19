@@ -2,23 +2,42 @@
 @use '../components' as *;
 
 .weather {
-  width: 100vw;
+  width: 98vw;
   height: max-content;
-  margin-block: toRem(10);
+  margin: toRem(10) auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: toRem(8);
   
+  @include lg {
+    width: 90vw;
+    margin-inline: auto;
+    display: grid;
+    grid-template: 
+      "header header header"
+      "card condition condition"
+      "card condition condition"
+      "description condition condition"
+    ;
+    gap: 1vw;
+    place-content: center;
+  }
+  
   &-heading {
     text-align: center;
     border-bottom: toRem(3) solid var(--text-color);
+    
+    @include lg {
+      margin-inline: auto;
+      grid-area: header;
+    }
   }
   
   &-card {
-    width: 67vw;
-    height: 67vw;
+    width: clamp(toRem(190),60vw,toRem(350));
+    height: clamp(toRem(190),60vw,toRem(350));
     border-radius: 7%;
     background: var(--glass-color);
     display: grid;
@@ -26,10 +45,15 @@
     grid-template-rows: auto;
     align-content: auto;
     
+    @include lg {
+      grid-area: card;
+      place-self: center;
+    }
+    
     .temprature {
       width: 100%;
       grid-column: 1/3;
-      font-size: 30vw;
+      font-size: clamp(toRem(96),30vw,toRem(155));
       text-align: center;
       font-family: 'Kingthings Exeter';
       color: var(--text-color);
@@ -59,7 +83,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: toRem(5);
+      gap: 1vw;
       align-items: center;
       
       .unit-btn {
@@ -72,19 +96,25 @@
       grid-column: 1/3;
       display: grid;
       place-content: center;
-      font-size: toRem(20);
+      font-size: clamp(toRem(20),6.25vw,toRem(38));
     }
   }
   
   &-suggestion {
+    width: clamp(toRem(190),70vw,toRem(300));
+    
+    @include lg {
+      grid-area: description;
+      place-self: center;
+    }
+    
     .title {
-      width: 100%;
       text-align: center;
       color: var(--primary-color);
     }
     
     .suggestion {
-      width: 70%;
+      width: 100%;
       text-align: center;
       margin-inline: auto;
     }
@@ -94,8 +124,22 @@
     width: 75vw;
     list-style: none;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: toRem(10);
+    grid-template-columns: repeat(2,1fr);
+    gap: 1vw;
+    
+    @include md {
+      width: 55vw;
+    }
+    
+    @include lg {
+      width: 100%;
+      grid-area: condition;
+      grid-template-columns: repeat(4,1fr);
+    }
+    
+    @include xl {
+      width: toRem(720);
+    }
     
     .card {
       @include conditions-card;
