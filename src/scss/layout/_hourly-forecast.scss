@@ -4,11 +4,11 @@
 .hourly-forecast {
   width: 100vw;
   height: max-content;
-  margin-block: toRem(5);
+  margin-block: 1.5vw;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: toRem(10);
+  gap: 1vw;
   position: relative;
   overflow: hidden;
   
@@ -19,6 +19,10 @@
   .description {
     text-align: center;
     width: 70%;
+    
+    @include lg {
+      width: 30%;
+    }
   }
   
   .previous {
@@ -32,6 +36,10 @@
     left: (calc(20vw - toRem(20)));
     z-index: 9999;
     transform: rotate(180deg);
+    
+    @include lg {
+      display: none;
+    }
     
     img {
       width: 100%;
@@ -48,10 +56,19 @@
   .forecasts {
     width: 100vw;
     display: flex;
-    gap: toRem(20);
+    gap: min(6vw,toRem(25));
+    padding-inline: min(20vw,toRem(80));
     position: relative;
     overflow-x: auto;
     overflow-y: hidden;
+    
+    @include lg {
+      padding-inline: none;
+      width: 80%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
     
     @include hourly-card;
   }
@@ -66,6 +83,10 @@
     position: absolute;
     left: -4vw;
     z-index: 9999;
+    
+    @include lg {
+      display: none;
+    }
   }
   
   &::after {
