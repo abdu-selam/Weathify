@@ -43,13 +43,14 @@
       inset: 0;
       display: grid;
       place-content: center;
+      gap: clamp(10px, 3vw, 25px);
     }
 
     .loader-animator,
     .loader-animator::before,
     .loader-animator::after {
-      width: calc(10vw + 6px);
-      height: calc(10vw + 6px);
+      width: clamp(calc(10vw + 6px),12vw,calc(10vw + 16px));
+      height: clamp(calc(10vw + 6px),12vw,calc(10vw + 16px));
       border-radius: 50%;
       background: rgba(0,85,130,0.3);
     }
@@ -81,25 +82,38 @@
       width: 10vw;
       height: 10vw;
       background: rgb(214,232,250);
-      top: 3px;
-      left: 3px;
+      top: clamp(3px,1vw,8px);
+      left: clamp(3px,1vw,8px);
       z-index: 999;
     }
 
-    .loader img {
+    .loader-animator img {
       width: 10vw;
       height: 10vw;
       opacity: 0.1;
-      position: fixed;
-      top: 50vh;
-      left: 50vw;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
       transform: translate(-50%,-50%);
-      animation: transparency 1s linear infinite alternate;
+      animation: transparency 2s linear infinite;
+      z-index: 999999;
+    }
+
+    .loader .text {
+      width: max-content;
+      font-size: clamp(16px,5vw,48px);
+      color: black;
     }
 
     @keyframes transparency {
-      to {
+      50% {
         opacity: 0.6;
+      }
+      
+      100% {
+        opacity: 0.1;
+        transform: translate(-50%,-50%) rotate(-360deg);
       }
     }
 
@@ -112,8 +126,12 @@
 </head>
 <body>
   <div class="loader">
-    <div class="loader-animator"></div>
-    <img src="/assets/images/logo-loading.png" alt="loading image">
+    <div class="loader-animator">
+      <img src="/assets/images/logo-loading.png" alt="loading image">
+    </div>
+    <p class="text">
+      Weathify
+    </p>
   </div>
   <div id="app">
     <header class="header">
@@ -1397,16 +1415,25 @@
           <li class="item">
             <a href="" class="link">
               <img src="/assets/images/logo-light.png" alt="">
+              <p class="text">
+                git hub
+              </p>
             </a>
           </li>
           <li class="item">
             <a href="" class="link">
               <img src="/assets/images/logo-light.png" alt="">
+              <p class="text">
+                git hub
+              </p>
             </a>
           </li>
           <li class="item">
             <a href="" class="link">
               <img src="/assets/images/logo-light.png" alt="">
+              <p class="text">
+                git hub
+              </p>
             </a>
           </li>
         </ul>

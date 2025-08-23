@@ -5,7 +5,7 @@ document.addEventListener('readystatechange', () => {
     document.querySelector('.loader').style.display = 'none';
     document.querySelector('#app').style.display = 'block';
   }
-});
+}); 
 
 document.querySelector('.menu-btn').addEventListener('click', (e)=> {
 

@@ -2,12 +2,12 @@
 
 @mixin menu {
   .menu-btn {
-    width: toRem(19);
-    height: toRem(2);
+    width: 5.9vw;
+    height: 0.625vw;
     background: var(--text-color);
     position: fixed;
-    top: toRem(16);
-    right: toRem(10);
+    top: 5vw;
+    right: 3.125vw;
     z-index: 9999;
     
     @include lg {
@@ -16,7 +16,7 @@
     
     &::before,&::after {
       --deg: 45deg;
-      --move: #{toRem(-5)};
+      --move: 1.5625vw;
       content: '';
       @extend .menu-btn;
       transform: translateY(var(--move));
@@ -24,7 +24,7 @@
     }
     
     &::after {
-      --move: #{toRem(5)};
+      --move: -1.5625vw;
       --deg: -45deg;
     }
   }

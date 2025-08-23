@@ -9,12 +9,24 @@
   flex-direction: column;
   align-items: center;
   gap: toRem(25);
+  
+  @include lg {
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    padding: toRem(15) 5vw;
+    gap: 1vw;
+  }
 
   .credit {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: toRem(10);
+    
+    @include lg {
+      width: 29vw;
+      align-items: flex-start;
+    }
 
     .title {
       text-align: center;
@@ -25,7 +37,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: toRem(5);
+      gap: torem(5);
+      
+      @include lg {
+        gap: 1vw;
+      }
 
       .item {
         text-align: center;
@@ -39,33 +55,73 @@
     flex-direction: column;
     align-items: center;
     gap: toRem(10);
+    
+    @include lg {
+      width: 29vw;
+      justify-content: flex-start;
+    }
 
     .items {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: toRem(5);
+      
+      @include lg {
+        flex-direction: column;
+        gap: 1vw;
+      }
 
       .item {
         width: toRem(30);
         height: toRem(30);
         padding: toRem(1);
-        border-radius: 50%;
-        background: var(--text-color);
-        position: relative;
+        
+        @include lg {
+          width: 100%;
+        }
 
         .link {
           transition: 0.1s;
           width: 100%;
           height: 100%;
-          position: absolute;
-          inset: 0;
+          position: relative;
+          
+          @include lg {
+            display: flex;
+            align-items: center;
+            gap: 0.5vw;
+          }
 
           img {
+            background: var(--text-color);
             width: 100%;
             height: auto;
             border-radius: 50%;
             transition: 0.1s;
+            
+            @include lg {
+              width: toRem(30);
+              height: toRem(30);
+            }
+          }
+          
+          .text {
+            width: max-content;
+            color: var(--text-color);
+            text-align: center;
+            opacity: 0;
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transition: 0.5s;
+            transform: translateX(-50%);
+            
+            @include lg {
+              opacity: 1;
+              position: static;
+              transform: translateX(0%);
+            }
           }
 
           .light {
@@ -73,11 +129,19 @@
           }
 
           &:hover {
-            background: var(--primary-color);
 
             img {
               width: 102%;
               filter: invert(100%);
+            }
+            
+            .text {
+              opacity: 0.9;
+              transform: translate(-50%,100%);
+              
+              @include lg {
+                transform: scale(1.05);
+              }
             }
 
             .light {
@@ -90,20 +154,39 @@
   }
 
   .other {
+    
+    @include lg {
+      width: 29vw;
+      display: flex;
+      justify-content: flex-end;
+    }
 
     .items {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: toRem(5);
+      
+      @include lg {
+        width: max-content;
+      }
 
       .item {
         text-align: center;
+        gap: 1vw;
 
         .link {
           color: var(--back-color);
         }
       }
+    }
+  }
+  
+  .copyright {
+    @include lg {
+      padding-top: toRem(15);
+      width: 90vw;
+      text-align: center;
     }
   }
 }
