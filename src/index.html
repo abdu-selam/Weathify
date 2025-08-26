@@ -33,17 +33,21 @@
 
   <!-- Loading animation -->
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     .loader {
       width: 100vw;
       height: 100vh;
-      margin: 0;
-      padding: 0;
       background: rgb(214,232,250);
       position: fixed;
       inset: 0;
       display: grid;
       place-content: center;
-      gap: clamp(10px, 3vw, 25px);
+      place-items: center;
+      gap: clamp(5px, 1.3vw, 8px);
     }
 
     .loader-animator,
@@ -110,7 +114,7 @@
       50% {
         opacity: 0.6;
       }
-      
+
       100% {
         opacity: 0.1;
         transform: translate(-50%,-50%) rotate(-360deg);
@@ -146,7 +150,7 @@
           Get hyper-local weather forecasts, hourly/daily predictions, and automatic location detection.
         </p>
         <h2 class="hero-slogan">Plan Your Day With Precision</h2>
-        <time class="time" datetime="12:00">12:00 <span class="indicator">PM</span></time>
+        <time class="time" datetime="12:00">12<span class="colon">:</span>00 <span class="indicator">PM</span></time>
         <p class="hero-day">
           Today is Monday
         </p>
@@ -186,15 +190,15 @@
         <nav class="main-nav">
           <div class="theme-toggler">
             <div class="container">
-              <div class="indicator"></div>
-              <span class="light">
-                <img src="/assets/images/light.png" alt="light theme
-                icon" class="img">
-              </span>
-              <span class="dark">
-                <img src="/assets/images/dark.png" alt="dark theme icon"
-                class="img current">
-              </span>
+              <div class="indicator">
+                <span class="moon img">
+                  <img src="/assets/images/light.png" alt="light theme
+                  icon">
+                </span>
+                <span class="sun img">
+                  <img src="/assets/images/dark.png" alt="dark theme icon">
+                </span>
+              </div>
             </div>
           </div>
           <ul class="menu-items">
@@ -222,7 +226,7 @@
     </header>
     <main class="main">
       <section class="weather" id="today-weather">
-        <h1 class="weather-heading">Today's Weather</h1>
+        <h2 class="weather-heading">Today's Weather</h2>
         <div class="weather-card">
           <h2 class="temprature">35°<span class="unit">C</span></h2>
           <div class="img">
@@ -325,1074 +329,1076 @@
           </div>
         </section>
       </section>
-      <section class="hourly-forecast" id="hourly-forecast">
-        <h2 class="title">Hourly Forecast</h2>
-        <p class="description">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia, fugit.
-        </p>
-        <div class="forecasts">
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-          <div class="card">
-            <time class="time">12:00</time>
-            <div class="temp">
-              <p class="celsius">
-                35°c
-              </p>
-              <p class="fahrenheit">
-                35°c
-              </p>
-              <p class="kelvin">
-                35°c
-              </p>
-            </div>
-            <div class="condition">
-              <div class="icon">
-                <img src="/assets/gif/hourly-forecast.gif" alt="">
-              </div>
-              <p class="type">
-                rainy
-              </p>
-            </div>
-            <p class="precipitation">
-              35% of rain
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="daily-forecast" id="daily-forecast">
-        <h2 class="title">Daily Forecast</h2>
-        <p class="description">
-          Lorem ipsum dolor sit amet, consectetur adipisicing.
-        </p>
-        <div class="cards">
-          <div class="card">
-            <div class="min not-active">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Lorem ipsum dolor.
+      <div class="forecast">
+        <section class="hourly-forecast" id="hourly-forecast">
+          <h2 class="title">Hourly Forecast</h2>
+          <p class="description">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia, fugit.
+          </p>
+          <div class="forecasts">
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
                 </p>
-                <button class="more">More</button>
-              </div>
-            </div>
-            <div class="max">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
-                <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
-                </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
-              </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
-              </p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="min">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Delectus, culpa, magni.
+                <p class="fahrenheit">
+                  35°c
                 </p>
-                <button class="more">More</button>
-              </div>
-            </div>
-            <div class="max not-active">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
-                <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
-                </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
-              </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
-              </p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="min">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Sit, dolorem, minima!
+                <p class="kelvin">
+                  35°c
                 </p>
-                <button class="more">More</button>
               </div>
-            </div>
-            <div class="max not-active">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
+              <div class="condition">
                 <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
                 </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
-              </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
-              </p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="min">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Reiciendis, iusto eveniet.
+                <p class="type">
+                  rainy
                 </p>
-                <button class="more">More</button>
               </div>
-            </div>
-            <div class="max not-active">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
-                <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
-                </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
-              </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+              <p class="precipitation">
+                35% of rain
               </p>
             </div>
-          </div>
-          <div class="card">
-            <div class="min">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Cumque odio, dolores?
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
                 </p>
-                <button class="more">More</button>
-              </div>
-            </div>
-            <div class="max not-active">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
-                <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
-                </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10%
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65%
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
-              </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
-              </p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="min">
-              <div class="date">
-                <div class="day">
-                  Mon,
-                </div>
-                <time class="time">12:00<span class="indicator">PM</span></time>
-              </div>
-              <div class="rect">
-                <div class="condition">
-                  <div class="type">
-                    rainy
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
-                </div>
-                <div class="temp">
-                  <div class="high">
-                    High 56°C
-                  </div>
-                  <div class="low">
-                    Low 56°C
-                  </div>
-                </div>
-                <div class="sun">
-                  <div class="sun-rise sun-state">
-                    <p class="title">
-                      sun rise
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                  <div class="sun-set sun-state">
-                    <p class="title">
-                      sun set
-                    </p>
-                    <time class="time">12:00<span class="indicator">PM</span></time>
-                  </div>
-                </div>
-                <p class="precipitation">
-                  Repudiandae, quia, quod?
+                <p class="fahrenheit">
+                  35°c
                 </p>
-                <button class="more">More</button>
+                <p class="kelvin">
+                  35°c
+                </p>
               </div>
-            </div>
-            <div class="max not-active">
-              <div class="main">
-                <div class="date">
-                  <span class="day">
-                    Mon,
-                  </span>
-                  <time class="date">Jun 25</time>
-                </div>
-                <div class="city">
-                  London
-                </div>
+              <div class="condition">
                 <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="icon
-                  describing weather-condition">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
                 </div>
-                <div class="condition">
-                  Rainy
-                </div>
-                <div class="temp">
-                  <p class="main">
-                    34°C
-                  </p>
-                  <div class="support">
-                    <div class="high temp">
-                      <p class="title">
-                        High
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                    <div class="low temp">
-                      <p class="title">
-                        Low
-                      </p>
-                      <div class="value">
-                        34°C
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <p class="type">
+                  rainy
+                </p>
               </div>
-              <div class="meta">
-                <div class="card1">
-                  <div class="value">
-                    10 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Chance of Rain
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    65 <span class="sign">%</span>
-                  </div>
-                  <p class="type">
-                    Humidity
-                  </p>
-                </div>
-                <div class="card1">
-                  <div class="value">
-                    8 <span class="sign">mph</span>
-                  </div>
-                  <p class="type">
-                    Wind Speed
-                  </p>
-                </div>
-                <div class="card2 sun-rise">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun rise" class="icon">
-                  <p class="type">
-                    Sun rise
-                  </p>
-                </div>
-                <div class="card3">
-                  <div class="direction">
-                    NE
-                  </div>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing wind direction" class="icon">
-                  <p class="type">
-                    Wind direction
-                  </p>
-                </div>
-                <div class="card2 sun-set">
-                  <time class="time">12:56 <span class="indicator">PM</span></time>
-                  <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
-                  describing sun set" class="icon">
-                  <p class="type">
-                    Sun set
-                  </p>
-                </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
               </div>
-              <p class="description">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time>
+              <div class="temp">
+                <p class="celsius">
+                  35°c
+                </p>
+                <p class="fahrenheit">
+                  35°c
+                </p>
+                <p class="kelvin">
+                  35°c
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="daily-forecast" id="daily-forecast">
+          <h2 class="title">Daily Forecast</h2>
+          <p class="description">
+            Lorem ipsum dolor sit amet, consectetur adipisicing.
+          </p>
+          <div class="cards">
+            <div class="card">
+              <div class="min not-active">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Lorem ipsum dolor.
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="min">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Delectus, culpa, magni.
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max not-active">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="min">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Sit, dolorem, minima!
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max not-active">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="min">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Reiciendis, iusto eveniet.
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max not-active">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="min">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Cumque odio, dolores?
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max not-active">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10%
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65%
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="min">
+                <div class="date">
+                  <div class="day">
+                    Mon,
+                  </div>
+                  <time class="time">Jan 23</time>
+                </div>
+                <div class="rect">
+                  <div class="condition">
+                    <div class="type">
+                      rainy
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="" class="icon">
+                  </div>
+                  <div class="temp">
+                    <div class="high">
+                      High 56°C
+                    </div>
+                    <div class="low">
+                      Low 56°C
+                    </div>
+                  </div>
+                  <div class="sun">
+                    <div class="sun-rise sun-state">
+                      <p class="title">
+                        sun rise
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                    <div class="sun-set sun-state">
+                      <p class="title">
+                        sun set
+                      </p>
+                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                    </div>
+                  </div>
+                  <p class="precipitation">
+                    Repudiandae, quia, quod?
+                  </p>
+                  <button class="more">More</button>
+                </div>
+              </div>
+              <div class="max not-active">
+                <div class="main">
+                  <div class="date">
+                    <span class="day">
+                      Mon,
+                    </span>
+                    <time class="date">Jun 25</time>
+                  </div>
+                  <div class="city">
+                    London
+                  </div>
+                  <div class="icon">
+                    <img src="/assets/gif/hourly-forecast.gif" alt="icon
+                    describing weather-condition">
+                  </div>
+                  <div class="condition">
+                    Rainy
+                  </div>
+                  <div class="temp">
+                    <p class="main">
+                      34°C
+                    </p>
+                    <div class="support">
+                      <div class="high temp">
+                        <p class="title">
+                          High
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                      <div class="low temp">
+                        <p class="title">
+                          Low
+                        </p>
+                        <div class="value">
+                          34°C
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="meta">
+                  <div class="card1">
+                    <div class="value">
+                      10 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Chance of Rain
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      65 <span class="sign">%</span>
+                    </div>
+                    <p class="type">
+                      Humidity
+                    </p>
+                  </div>
+                  <div class="card1">
+                    <div class="value">
+                      8 <span class="sign">mph</span>
+                    </div>
+                    <p class="type">
+                      Wind Speed
+                    </p>
+                  </div>
+                  <div class="card2 sun-rise">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun rise" class="icon">
+                    <p class="type">
+                      Sun rise
+                    </p>
+                  </div>
+                  <div class="card3">
+                    <div class="direction">
+                      NE
+                    </div>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing wind direction" class="icon">
+                    <p class="type">
+                      Wind direction
+                    </p>
+                  </div>
+                  <div class="card2 sun-set">
+                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
+                    describing sun set" class="icon">
+                    <p class="type">
+                      Sun set
+                    </p>
+                  </div>
+                </div>
+                <p class="description">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore recusandae delectus
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
     <footer class="foot">
       <div class="credit">

@@ -4,13 +4,15 @@
   width: 60vw;
   height: max-content;
   background: var(--nav-back);
-  border: toRem(1) solid var(--text-color);
+  border: toRem(1) solid var(--nav-link);
   border-radius: toRem(8);
   position: fixed;
   top: toRem(5);
   right: toRem(5);
   overflow: hidden;
   display: none;
+  z-index: 200;
+  transform-origin: top right;
   
   @include lg {
     width: max-content;
@@ -25,7 +27,7 @@
     width: 100%;
     padding-block: toRem(4);
     padding-left: toRem(5);
-    background: var(--back-color);
+    background: var(--nav-up);
     
     @include lg {
       width: max-content;
@@ -38,9 +40,9 @@
     .container {
       width: toRem(38);
       height: toRem(20);
-      border: toRem(1) solid var(--text-color);
+      border: toRem(1) solid var(--nav-back);
       border-radius: toRem(10);
-      background: var(--toggle-back);
+      background: var(--nav-back);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -50,30 +52,30 @@
       .indicator {
         width: toRem(18);
         height: toRem(18);
-        background: var(--back-color);
+        background: var(--nav-up);
         border-radius: 50%;
         position: absolute;
         left: 0;
         top: 0;
-        transition: 0.3s;
-        transform: translateX(0%);
+        transform: translateX(0);
+        transition: transform 0.3s;
+        display: grid;
+        place-content: center;
+        
+        .img {
+          width: toRem(18);
+          height: toRem(18);
+          
+          img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+          }
+        }
       }
       
       .right {
-        left: 100%;
-        transform: translateX(-100%);
-      }
-      
-      .img {
-        width: toRem(18);
-        height: toRem(18);
-        margin: toRem(0.5) 0 0 toRem(0.5);
-        border-radius: 50%;
-        filter: invert(100%);
-      }
-      
-      .current {
-        opacity: 0;
+        transform: translateX(toRem(20));
       }
     }
   }
@@ -105,7 +107,7 @@
         content: '';
         width: 100%;
         height: toRem(0.5);
-        background: var(--text-color);
+        background: var(--nav-link);
         opacity: 0.7;
         position: absolute;
         left: 0;
@@ -120,8 +122,12 @@
         background: none;
       }
       
+      .link {
+        color: var(--nav-link);
+      }
+      
       .active {
-        color: var(--primary-color);
+        color: var(--anchor-active);
       }
     }
   }

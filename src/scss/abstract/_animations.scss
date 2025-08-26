@@ -1,6 +1,29 @@
+@keyframes tiktak {
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes menu-btn {
   to {
     transform: rotate(var(--deg));
+  }
+}
+
+@keyframes nav-open {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nav-close {
+  50%,100% {
+    transform: scale(0);
+    border-radius: 50%;
+    opacity: 0;
   }
 }
 

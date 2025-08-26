@@ -3,3 +3,8 @@
 @function toRem($pixel){
   @return math.div($pixel,16) * 1rem;
 }
+
+@function linearer($color-list){
+   @return linear-gradient(to bottom , transparent, #{nth($color-list,1)},
+   #{nth($color-list,2)}, var(--curr-back));
+}

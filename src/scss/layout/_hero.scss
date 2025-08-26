@@ -9,6 +9,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2vw;
+  color: var(--head-sec);
   
   @include lg {
     gap: toRem(10);
@@ -19,6 +20,7 @@
     height: 25vw;
     margin: auto;
     position: relative;
+    border-radius: 50%;
     
     @include lg {
       width: toRem(145);
@@ -41,6 +43,7 @@
   &-header {
     font-size: 10vw;
     text-align: center;
+    color: var(--head-pre);
     
     @include lg {
       font-size: toRem(58);
@@ -56,6 +59,7 @@
   &-slogan {
     font-size: 7.5vw;
     text-align: center;
+    color: var(--head-pre);
     
     @include lg {
       font-size: toRem(43);
@@ -63,8 +67,12 @@
   }
   
   @include time;
+  
   &-day {
+    padding: toRem(3) toRem(8);
     font-size: 6.125vw;
+    box-shadow: 0 0 2px var(--head-pre);
+    border-radius: toRem(5);
     
     @include lg {
       font-size: toRem(35);

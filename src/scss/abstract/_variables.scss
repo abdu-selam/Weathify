@@ -1,23 +1,72 @@
-@use 'sass:math';
-
 // colors
 $dark : (
-  'primary': rgb(0,127,194),
-  'secondary': rgb(72,202,228),
-  'text': rgb(214,232,250),
-  'back': rgb(18,18,18),
-  'glass': rgba(214,232,250,0.15)
+  // header colors
+  'head-back': linear-gradient(to bottom, #141e30 0%, #243b55 40%,transparent 95%),
+  'head-card': rgba(255, 255, 255, 0.08),
+  'head-glass': rgba(0, 0, 0, 0.3),
+  'head-pre': #f8fafc,
+  'head-sec': #cbd5e1,
+  'nav-back': #0f172a,
+  'nav-link': #f1f5f9,
+  // current weather colors 
+  'curr-back': #1e293b,
+  'curr-pre': #f1f5f9,
+  'curr-sec': #cbd5e1,
+  'curr-card-back': rgba(255, 255, 255, 0.05),
+  'curr-card-pre': #f8fafc,
+  'curr-card-sec': #cbd5e1,
+  // forecast section colors 
+  'forecast-back': #0f172a,
+  'forecast-pre': #f8fafc,
+  'forecast-sec': #94a3b8,
+  'forecast-card-back': rgba(255, 255, 255, 0.06),
+  'forecast-card-pre': #f8fafc,
+  'forecast-card-sec': #cbd5e1,
+  // footer colors 
+  'footer-back': #1e293b,
+  'footer-pre': #f1f5f9,
+  'footer-sec': #94a3b8,
+  // anchors 
+  'anchor-hover': #38bdf8,
+  'anchor-active': #0ea5e9,
+  // buttons 
+  'button-back': #0ea5e9,
+  'button-txt': #f8fafc,
+  'button-hover': #38bdf8
 );
 
 $light : (
-  'primary': rgb(0,85,130),
-  'secondary': rgb(0,127,194),
-  'text': rgb(18,18,18),
-  'back': rgb(214,232,250),
-  'glass': rgba(0,0,0,0.15)
-);
-
-// sizes 
-$size : (
-  'max-card': #{(math.div(2,3) * 50) + 50}vw
+  // header colors
+  'head-back': linear-gradient(to bottom, #4facfe 0%, #00f2fe 40%, transparent 95%),
+  'head-card': rgba(0, 0, 0, 0.1),
+  'head-glass': rgba(255, 255, 255, 0.1),
+  'head-pre': #1e293b,
+  'head-sec': #475569,
+  'nav-back': #ffffff,
+  'nav-link': #0f172a,
+  // current weather colors 
+  'curr-back': #f8fafc,
+  'curr-pre': #0f172a,
+  'curr-sec': #475569,
+  'curr-card-back': rgba(0, 0, 0, 0.05),
+  'curr-card-pre': #0f172a,
+  'curr-card-sec': #334155,
+  // forecast section colors 
+  'forecast-back': #e0f2fe,
+  'forecast-pre': #0f172a,
+  'forecast-sec': #334155,
+  'forecast-card-back': rgba(0, 0, 0, 0.05),
+  'forecast-card-pre': #0f172a,
+  'forecast-card-sec': #475569,
+  // footer colors 
+  'footer-back': #868686,
+  'footer-pre': #0f172a,
+  'footer-sec': #475569,
+  // anchors 
+  'anchor-hover': #0284c7,
+  'anchor-active': #0369a1,
+  // buttons 
+  'button-back': #0284c7,
+  'button-txt': #ffffff,
+  'button-hover': #0369a1
 );

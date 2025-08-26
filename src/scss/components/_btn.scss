@@ -1,20 +1,20 @@
 @use '../abstract' as *;
 
 @mixin btn-hover {
-  box-shadow: 0 0 toRem(10) var(--secondary-color);
-  border: toRem(1) solid var(--secondary-color);
-  transform: scale(1.03);
+  background: var(--button-hover);
+  box-shadow: 0 0 2px var(--button-hover);
+  transform: scale(1.02);
 }
 
 @mixin btn {
   padding: toRem(1) toRem(7);
   border-radius: clamp(toRem(8),2.5vw,toRem(14));
   border: none;
-  background: var(--primary-color);
-  color: var(--text-color);
   font-size: clamp(toRem(18),5.6vw,toRem(30));
   text-align: center;
   transition: 0.1s;
+  background: var(--button-back);
+  color: var(--button-txt);
   
   &:hover {
     @include btn-hover;

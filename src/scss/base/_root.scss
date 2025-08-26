@@ -9,23 +9,109 @@
 }
 
 :root {
-  --primary-color: #{map.get($dark, primary)};
-  --secondary-color: #{map.get($dark, secondary)};
-  --text-color: #{map.get($dark, text)};
-  --back-color: #{map.get($dark, back)};
-  --glass-color: #{map.get($dark, glass)};
-  --nav-back: #{lighten(map.get($dark, back),4%)};
-  --toggle-back: #{lighten(map.get($dark, back),20%)};
+  --head-back: #{map.get($dark,head-back)};
+  --head-card: #{map.get($dark,head-card)};
+  --head-glass: #{map.get($dark,head-glass)};
+  --head-pre: #{map.get($dark,head-pre)};
+  --head-sec: #{map.get($dark,head-sec)};
+  --nav-back: #{map.get($dark,nav-back)};
+  --nav-link: #{map.get($dark,nav-link)};
+  --nav-up: #{lighten(map.get($dark, nav-back),5%)};
+  
+  --curr-back: #{map.get($dark,curr-back)};
+  --curr-pre: #{map.get($dark,curr-pre)};
+  --curr-sec: #{map.get($dark,curr-sec)};
+  --curr-card-back: #{map.get($dark,curr-card-back)};
+  --curr-card-pre: #{map.get($dark,curr-card-pre)};
+  --curr-card-sec: #{map.get($dark,curr-card-sec)};
+  --curr-border: 1px solid rgba(255,255,255,0.3);
+  --curr-shadow: 0 1px 5px rgba(255,255,255,0.2);
+  
+  --forecast-back: #{map.get($dark,forecast-back)};
+  --forecast-pre: #{map.get($dark,forecast-pre)};
+  --forecast-sec: #{map.get($dark,forecast-sec)};
+  --forecast-card-back: #{map.get($dark,forecast-card-back)};
+  --forecast-card-pre: #{map.get($dark,forecast-card-pre)};
+  --forecast-card-sec: #{map.get($dark,forecast-card-sec)};
+  --forecast-shadow: 0 1px 5px rgba(248,250,252,0.349);
+  --forecast-border: 1px solid rgba(248,250,252,0.6);
+  
+  --footer-back: #{map.get($dark,footer-back)};
+  --footer-pre: #{map.get($dark,footer-pre)};
+  --footer-sec: #{map.get($dark,footer-sec)};
+  
+  --anchor-active: #{map.get($dark, anchor-active)};
+  --anchor-hover: #{map.get($dark, anchor-hover)};
+  
+  --button-back: #{map.get($dark, button-back)};
+  --button-txt: #{map.get($dark, button-txt)};
+  --button-hover: #{map.get($dark, button-hover)};
+  
+  .theme-toggler {
+    .sun {
+      display: none;
+    }
+    
+    .moon {
+      display: inline;
+      img {
+        filter: invert(100%);
+      }
+    }
+  }
 }
 
 :root.light {
-  --primary-color: #{map.get($light, primary)};
-  --secondary-color: #{map.get($light, secondary)};
-  --text-color: #{map.get($light, text)};
-  --back-color: #{map.get($light, back)};
-  --glass-color: #{map.get($light, glass)};
-  --nav-back: #{darken(map.get($light, back),4%)};
-  --toggle-back: #{darken(map.get($light, back),20%)};
+  --head-back: #{map.get($light,head-back)};
+  --head-card: #{map.get($light,head-card)};
+  --head-glass: #{map.get($light,head-glass)};
+  --head-pre: #{map.get($light,head-pre)};
+  --head-sec: #{map.get($light,head-sec)};
+  --nav-back: #{map.get($light,nav-back)};
+  --nav-link: #{map.get($light,nav-link)};
+  --nav-up: #{darken(map.get($light, nav-back),15%)};
+  
+  --curr-back: #{map.get($light,curr-back)};
+  --curr-pre: #{map.get($light,curr-pre)};
+  --curr-sec: #{map.get($light,curr-sec)};
+  --curr-card-back: #{map.get($light,curr-card-back)};
+  --curr-card-pre: #{map.get($light,curr-card-pre)};
+  --curr-card-sec: #{map.get($light,curr-card-sec)};
+  --curr-border: 1px solid rgba(0,0,0,0.3);
+  --curr-shadow: 0 1px 5px rgba(0,0,0,0.2);
+  
+  --forecast-back: #{map.get($light,forecast-back)};
+  --forecast-pre: #{map.get($light,forecast-pre)};
+  --forecast-sec: #{map.get($light,forecast-sec)};
+  --forecast-card-back: #{map.get($light,forecast-card-back)};
+  --forecast-card-pre: #{map.get($light,forecast-card-pre)};
+  --forecast-card-sec: #{map.get($light,forecast-card-sec)};
+  --forecast-shadow: 0 1px 5px rgba(7,5,3,0.349);
+  --forecast-border: 1px solid rgba(7,5,3,0.6);
+  
+  --footer-back: #{map.get($light,footer-back)};
+  --footer-pre: #{map.get($light,footer-pre)};
+  --footer-sec: #{map.get($light,footer-sec)};
+  
+  --anchor-active: #{map.get($light, anchor-active)};
+  --anchor-hover: #{map.get($light, anchor-hover)}; 
+
+  --button-back: #{map.get($light, button-back)};
+  --button-txt: #{map.get($light, button-txt)};
+  --button-hover: #{map.get($light, button-hover)};
+  
+  .theme-toggler {
+    .moon {
+      width: toRem(17);
+      height: toRem(17);
+      display: none;
+    }
+    
+    .sun {
+      display: inline;
+      opacity: 0.6;
+    }
+  }
 }
 
 html {
@@ -33,16 +119,15 @@ html {
 }
 
 body {
-  background: var(--back-color);
+  height: max-content;
+  background: var(--curr-back);
 }
 
 h1 {
-  color: var(--primary-color);
   font-family: 'Kingthings Exeter';
 }
 
 h2 {
-  color: var(--secondary-color);
   font-family: AlegreyaSans;
   font-size: min(8.75vw,toRem(26));
   
@@ -52,7 +137,6 @@ h2 {
 }
 
 p,a,a:visited,a:focus {
-  color: var(--text-color);
   font-family: 'Kingthings Exeter';
   text-decoration: none;
   font-size: min(5vw,toRem(25));
@@ -62,12 +146,25 @@ p,a,a:visited,a:focus {
   }
 }
 
+a,a:visited {
+  color: var(--head-pre);
+}
+
 a:hover {
-  opacity: 0.8;
+  color: var(--anchor-hover);
+}
+
+a:active, a.active {
+  color: var(--anchor-active);
 }
 
 time {
   font-family: virgo;
+  
+  .colon {
+    opacity: 0;
+    animation: tiktak 0.25s steps(2) infinite alternate;
+  }
 }
 
 button {
@@ -76,4 +173,9 @@ button {
 
 ul {
   list-style-type: none;
+}
+
+.forecast {
+  background: var(--forecast-back);
+  color: var(--forecast-sec);
 }

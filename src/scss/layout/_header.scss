@@ -3,7 +3,9 @@
 
 .header {
   height: max-content;
+  width: max-content;
   padding-block: 2vw;
+  background: var(--head-back);
   
   @include lg {
     display: flex;

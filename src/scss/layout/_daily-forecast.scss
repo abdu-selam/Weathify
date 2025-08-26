@@ -4,7 +4,7 @@
 .daily-forecast {
   width: 100vw;
   height: max-content;
-  margin-block: toRem(10);
+  padding-bottom: clamp(toRem(20),6.75vw,toRem(40));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -12,6 +12,7 @@
   
   .title {
     text-align: center;
+    color: var(--forecast-pre);
   }
   
   .description {

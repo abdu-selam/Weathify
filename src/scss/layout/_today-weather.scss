@@ -10,6 +10,8 @@
   align-items: center;
   justify-content: flex-start;
   gap: toRem(8);
+  background: var(--curr-back);
+  color: var(--curr-sec);
   
   @include lg {
     width: 90vw;
@@ -27,7 +29,8 @@
   
   &-heading {
     text-align: center;
-    border-bottom: toRem(3) solid var(--text-color);
+    border-bottom: toRem(3) solid var(--curr-sec);
+    color: var(--curr-pre);
     
     @include lg {
       margin-inline: auto;
@@ -39,7 +42,10 @@
     width: clamp(toRem(190),60vw,toRem(350));
     height: clamp(toRem(190),60vw,toRem(350));
     border-radius: 7%;
-    background: var(--glass-color);
+    background: var(--curr-card-back);
+    backdrop-filter: blur(6px);
+    border: var(--curr-border);
+    box-shadow: var(--curr-shadow);
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
@@ -56,7 +62,7 @@
       font-size: clamp(toRem(96),30vw,toRem(155));
       text-align: center;
       font-family: 'Kingthings Exeter';
-      color: var(--text-color);
+      color: var(--curr-card-pre);
     }
     
     .img {
@@ -87,6 +93,7 @@
       align-items: center;
       
       .unit-btn {
+        width: 70%;
         @include btn;
       }
     }
@@ -110,7 +117,7 @@
     
     .title {
       text-align: center;
-      color: var(--primary-color);
+      color: var(--curr-pre);
     }
     
     .suggestion {
@@ -121,14 +128,15 @@
   }
   
   &-condition {
-    width: 75vw;
+    width: 77vw;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2,1fr);
-    gap: 1vw;
+    gap: 3vw;
     
     @include md {
       width: 55vw;
+      gap: 1vw;
     }
     
     @include lg {

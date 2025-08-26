@@ -3,12 +3,21 @@
 .foot {
   width: 100vw;
   height: max-content;
-  background: var(--primary-color);
+  background: var(--footer-back);
+  color: var(--footer-sec);
   padding-block: toRem(15);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: toRem(25);
+  
+  a {
+    color: var(--nav-link);
+  }
+  
+  a.active {
+    color: var(--anchor-active);
+  }
   
   @include lg {
     flex-flow: row wrap;
@@ -31,6 +40,8 @@
     .title {
       text-align: center;
       font-family: 'Kingthings Exeter';
+      text-decoration: underline;
+      color: var(--footer-pre);
     }
 
     .items {
@@ -45,7 +56,6 @@
 
       .item {
         text-align: center;
-        color: var(--text-color);
       }
     }
   }
@@ -59,6 +69,12 @@
     @include lg {
       width: 29vw;
       justify-content: flex-start;
+    }
+    
+    .title {
+      text-decoration: underline;
+      text-decoration: underline;
+      color: var(--footer-pre);
     }
 
     .items {
@@ -94,7 +110,6 @@
           }
 
           img {
-            background: var(--text-color);
             width: 100%;
             height: auto;
             border-radius: 50%;
@@ -108,7 +123,6 @@
           
           .text {
             width: max-content;
-            color: var(--text-color);
             text-align: center;
             opacity: 0;
             position: absolute;
@@ -124,15 +138,10 @@
             }
           }
 
-          .light {
-            filter: invert(100%);
-          }
-
           &:hover {
 
             img {
               width: 102%;
-              filter: invert(100%);
             }
             
             .text {
@@ -142,10 +151,6 @@
               @include lg {
                 transform: scale(1.05);
               }
-            }
-
-            .light {
-              filter: invert(0%);
             }
           }
         }
@@ -174,10 +179,6 @@
       .item {
         text-align: center;
         gap: 1vw;
-
-        .link {
-          color: var(--back-color);
-        }
       }
     }
   }

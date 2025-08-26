@@ -4,11 +4,11 @@
   .menu-btn {
     width: 5.9vw;
     height: 0.625vw;
-    background: var(--text-color);
+    background: var(--head-pre);
     position: fixed;
     top: 5vw;
     right: 3.125vw;
-    z-index: 9999;
+    z-index: 300;
     
     @include lg {
       display: none;
