@@ -11,7 +11,7 @@
   right: toRem(5);
   overflow: hidden;
   display: none;
-  z-index: 200;
+  z-index: 60;
   transform-origin: top right;
   
   @include lg {
@@ -35,6 +35,7 @@
       top: 2vw;
       right: 2vw;
       background: none;
+      z-index: 80;
     }
     
     .container {

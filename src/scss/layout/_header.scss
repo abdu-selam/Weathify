@@ -34,9 +34,9 @@
         gap: min(3vw,toRem(32));
       } 
       
-      @include header-card(item1,18%,0);
-      @include header-card(item2,2%,45%);
-      @include header-card(item3,50%,30%);
+      @include header-card(item1,18%,0%,0.5s);
+      @include header-card(item2,2%,45%,0.3s);
+      @include header-card(item3,50%,30%,0.4s);
     }
   }
   

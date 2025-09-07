@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2vw;
+  gap: 1vw;
   color: var(--head-sec);
   
   @include lg {
@@ -18,9 +18,12 @@
   .logo {
     width: 25vw;
     height: 25vw;
-    margin: auto;
+    margin-inline: auto;
     position: relative;
     border-radius: 50%;
+    translate: 0 -100%;
+    opacity: 0;
+    transition: 0.5s;
     
     @include lg {
       width: toRem(145);
@@ -40,30 +43,84 @@
     }
   }
   
+  .logo.first-logo {
+    translate: 0;
+    opacity: 1;
+  }
+  
+  .scrolled-logo {
+    @extend .logo;
+    
+    width: max(toRem(28),8.75vw);
+    height: max(toRem(28),8.75vw);
+    opacity: 1;
+    position: fixed;
+    top: 1.5vw;
+    left: 3.125vw;
+    translate: 0;
+    transform-origin: bottom;
+    transform: translateY(-10vw);
+    z-index: 40;
+    
+    @include lg {
+      width: toRem(50);
+      height: toRem(50);
+      top: toRem(4);
+      left: 2vw;
+      transform: translateY(calc(-2vw - toRem(50)));
+    }
+  }
+  
+  .scrolled-logo.in {
+    transform: translateY(0);
+  }
+  
   &-header {
     font-size: 10vw;
     text-align: center;
     color: var(--head-pre);
+    opacity: 0;
+    transform: translateX(50%);
+    transition: 0.6s;
     
     @include lg {
       font-size: toRem(58);
     }
   }
   
+  &-header.first-header {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  
   &-description {
     width: min(70vw,toRem(600));
     text-align: center;
     font-size: min(5vw,toRem(25));
+    opacity: 0;
+    transform: translateY(100%);
+    transition: 0.7s;
+  }
+  
+  &-description.first-desc {
+    transform: translateY(0%);
+    opacity: 1;
   }
   
   &-slogan {
     font-size: 7.5vw;
     text-align: center;
     color: var(--head-pre);
+    scale: 0;
+    transition: 0.8s;
     
     @include lg {
       font-size: toRem(43);
     }
+  }
+  
+  &-slogan.first-slogan {
+    scale: 1;
   }
   
   @include time;
@@ -71,11 +128,83 @@
   &-day {
     padding: toRem(3) toRem(8);
     font-size: 6.125vw;
-    box-shadow: 0 0 2px var(--head-pre);
+    box-shadow: 0 0 2px rgba(0,0,0,0);
     border-radius: toRem(5);
+    transition: 0.9s;
     
     @include lg {
       font-size: toRem(35);
     }
   }
+  
+  &-day.first-day {
+    box-shadow: 0 0 2px var(--head-pre);
+  }
+}
+
+.hero-scrolled-back {
+  width: 100vw;
+  height: max(toRem(32),12vw);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--head-glass);
+  box-shadow: 0 1px 10px var(--head-pre);
+  backdrop-filter: blur(3px);
+  transform-origin: top;
+  transform: perspective(500px) rotateX(-90deg);
+  transition: 0.5s;
+  z-index: 30;
+  
+  @include lg {
+    justify-content: space-evenly;
+    flex-direction: row-reverse;
+    padding-inline: 5vw;
+    height: toRem(58);
+  }
+  
+  @include time;
+  
+  .time-now.in {
+    opacity: 1;
+  }
+  
+  .menu-items {
+    display: none;
+    
+    @include lg {
+      display: flex;
+      justify-content: center;
+      gap: toRem(20);
+      opacity: 0;
+      transition: 0.5s;
+    }
+    
+    .items {
+     
+      @include lg {
+        font-size: toRem(18);
+        text-align: center;
+      }
+      
+      .link {
+        color: var(--nav-link);
+      }
+      
+      .active {
+        color: var(--anchor-active);
+      }
+    }
+  }
+  
+  .menu-items.in {
+    opacity: 1;
+  }
+}
+
+.hero-scrolled-back.in {
+  transform: perspective(500px) rotateX(0deg);
 }

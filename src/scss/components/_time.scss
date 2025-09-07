@@ -1,13 +1,19 @@
 @use '../abstract' as *;
 
 @mixin time {
-  .time {
+  .time-now {
     width: max-content;
     padding-block: clamp(toRem(4),1.25vw,toRem(8.3));
     padding-inline: clamp(toRem(2),0.65vw,toRem(4.2));
-    font-size: clamp(toRem(14),4.4vw,toRem(25));
+    font-size: clamp(toRem(14),4.4vw,toRem(18));
     border: clamp(toRem(1.5),0.5vw,toRem(3.125)) solid var(--head-pre);
     color: var(--head-sec);
     border-radius: clamp(toRem(10),3.63vw,toRem(16.6));
+    opacity: 0;
+    transition: 0.6s;
+  }
+  
+  .time-now.first-time {
+    opacity: 1;
   }
 }

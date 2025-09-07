@@ -53,7 +53,7 @@
 
 @keyframes daily-min-open {
   from {
-    transform: perspective(500px) rotateY(90deg) scaleY(90);
+    transform: perspective(500px) rotateY(90deg) scaleY(0);
   }
   to {
     transform: perspective(500px) rotateY(0deg) scaleY(1);

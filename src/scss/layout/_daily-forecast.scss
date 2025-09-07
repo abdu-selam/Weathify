@@ -26,6 +26,7 @@
     flex-direction: column;
     align-items: center;
     gap: toRem(12);
+    transition: 0.2s;
     
     @include lg {
       width: calc(#{toRem(600)} + 2vw);
@@ -36,18 +37,38 @@
     
     .card{
       width: max-content;
+      opacity: 0;
+      transition: 0.5s;
       
       .min {
         @include daily-min;
       }
       
       .max {
+        position: relative;
         @include daily-max;
+        
+        .less {
+          position: absolute;
+          top: 2.5vw;
+          right: 2.5vw;
+          width: max-content;
+          @include btn;
+          
+          @include lg {
+            top: toRem(10);
+            right: toRem(320);
+          }
+        }
       }
       
       .not-active {
         display: none;
       }
+    }
+    
+    .card.first-in {
+      opacity: 1;
     }
   }
 }

@@ -2,7 +2,7 @@
 @use 'btn' as *;
 @use 'sass:map';
 
-@mixin header-card($class,$x,$y) {
+@mixin header-card($class,$x,$y,$sec) {
   .#{$class} {
     width: clamp(toRem(83),26vw,toRem(150));
     height: clamp(toRem(105),33vw,toRem(190));
@@ -13,7 +13,8 @@
     position: absolute;
     top: $y;
     left: $x;
-    transition: transform 0.5s;
+    transform: translateY(100%);
+    transition: $sec;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -43,6 +44,10 @@
       transform: scale(1.2);
     }
   }
+  
+  .#{$class}.first-card {
+    transform: translateY(0%);
+  }
 }
 
 @mixin conditions-card {
@@ -57,7 +62,6 @@
   flex-direction: column;
   align-items: center;
   gap: 1vw;
-  transition: 0.4s;
   
   .title {
     text-align: center;
@@ -112,6 +116,9 @@
     flex-direction: column;
     align-items: center;
     gap: 1vw;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: 0.5s;
     
     @include lg {
       width: 100%;
@@ -178,6 +185,11 @@
       }
     }
   }
+  
+  .card.first-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @mixin daily-min {
@@ -186,7 +198,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: min(1vw,toRem(6));
-  animation: 1s forwards;
+  transition: 0.2s;
+  transform-style: preserve-3D;
   
   .date {
     width: max-content;
@@ -422,7 +435,7 @@
   box-shadow: var(--forecast-shadow);
   border-radius: min(1.5vw,toRem(20));
   transform-style: preserve-3D;
-  animation: 1s forwards;
+  transition: 0.2s;
   
   @include lg {
     width: calc(toRem(600) + 2vw);

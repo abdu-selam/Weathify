@@ -48,6 +48,11 @@
       place-content: center;
       place-items: center;
       gap: clamp(5px, 1.3vw, 8px);
+      transition: 0.1s;
+    }
+
+    .loader.close {
+      opacity: 0;
     }
 
     .loader-animator,
@@ -127,6 +132,7 @@
   </style>
 
   <script type="module" src="/scripts/app.js"></script>
+
 </head>
 <body>
   <div class="loader">
@@ -143,18 +149,52 @@
         <div class="logo">
           <img src="/assets/images/logo-dark.png" alt="Logo of weathify"
           class="logo-img active">
-          <img src="/assets/images/logo-light.png" alt="Logo of weathify" class="logo-img">
+        </div>
+        <div class="scrolled-logo">
+          <img src="/assets/images/logo-dark.png" alt="Logo of weathify"
+          class="logo-img active">
         </div>
         <h1 class="hero-header">Weathify</h1>
         <p class="hero-description">
           Get hyper-local weather forecasts, hourly/daily predictions, and automatic location detection.
         </p>
         <h2 class="hero-slogan">Plan Your Day With Precision</h2>
-        <time class="time" datetime="12:00">12<span class="colon">:</span>00 <span class="indicator">PM</span></time>
+        <time class="time-now" datetime="12:00">
+          <span class="hour">00</span><span class="colon">:</span><span class="minute">00</span>
+          <span class="indicator">PM</span>
+        </time>
         <p class="hero-day">
           Today is Monday
         </p>
       </section>
+      <div class="hero-scrolled-back">
+        <time class="time-now" datetime="12:00">
+          <span class="hour">00</span><span class="colon">:</span><span class="minute">00</span>
+          <span class="indicator">PM</span>
+        </time>
+        <nav class="desctop-scroll-nav">
+          <ul class="menu-items">
+            <li class="items">
+              <a href="/#app" class="link active">Home</a>
+            </li>
+            <li class="items">
+              <a href="#today-weather" class="link">Today's weather</a>
+            </li>
+            <li class="items">
+              <a href="#weather-condition" class="link">Weather condition</a>
+            </li>
+            <li class="items">
+              <a href="#hourly-forecast" class="link">Hourly Forecast </a>
+            </li>
+            <li class="items">
+              <a href="#daily-forecast" class="link">Daily Forecast</a>
+            </li>
+            <li class="items">
+              <a href="/pages/weather-terms.html" class="link">Weather Terms</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
       <div class="cards">
         <ul class="cards-list">
           <li class="item1">
@@ -228,13 +268,13 @@
       <section class="weather" id="today-weather">
         <h2 class="weather-heading">Today's Weather</h2>
         <div class="weather-card">
-          <h2 class="temprature">35°<span class="unit">C</span></h2>
+          <h2 class="temprature">35°<span class="unit celsius">C</span></h2>
           <div class="img">
             <img src="/assets/gif/daily-forecast.gif" alt="current weather condition indicator">
           </div>
           <div class="unit-togglers">
-            <button class="unit-btn fahranite">35° <span class="unit">F</span></button>
-            <button class="unit-btn kelvin">35° <span class="unit">K</span></button>
+            <button class="unit-btn">35° <span class="unit fahranite">F</span></button>
+            <button class="unit-btn">35° <span class="unit kelvin">K</span></button>
           </div>
           <p class="city">
             Adama
@@ -340,13 +380,37 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
+                </p>
+              </div>
+              <div class="condition">
+                <div class="icon">
+                  <img src="/assets/gif/hourly-forecast.gif" alt="">
+                </div>
+                <p class="type">
+                  rainy
+                </p>
+              </div>
+              <p class="precipitation">
+                35% of rain
+              </p>
+            </div>
+            <div class="card">
+              <time class="time">12<span class="colon">:</span>00</time><div class="temp">
+                <p class="celsius">
+                  35°C
+                </p>
+                <p class="fahrenheit">
+                  35°F
+                </p>
+                <p class="kelvin">
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -365,13 +429,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -390,13 +454,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -415,13 +479,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -440,13 +504,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -465,13 +529,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -490,38 +554,13 @@
               <time class="time">12<span class="colon">:</span>00</time>
               <div class="temp">
                 <p class="celsius">
-                  35°c
+                  35°C
                 </p>
                 <p class="fahrenheit">
-                  35°c
+                  35°F
                 </p>
                 <p class="kelvin">
-                  35°c
-                </p>
-              </div>
-              <div class="condition">
-                <div class="icon">
-                  <img src="/assets/gif/hourly-forecast.gif" alt="">
-                </div>
-                <p class="type">
-                  rainy
-                </p>
-              </div>
-              <p class="precipitation">
-                35% of rain
-              </p>
-            </div>
-            <div class="card">
-              <time class="time">12<span class="colon">:</span>00</time>
-              <div class="temp">
-                <p class="celsius">
-                  35°c
-                </p>
-                <p class="fahrenheit">
-                  35°c
-                </p>
-                <p class="kelvin">
-                  35°c
+                  35°K
                 </p>
               </div>
               <div class="condition">
@@ -544,8 +583,8 @@
             Lorem ipsum dolor sit amet, consectetur adipisicing.
           </p>
           <div class="cards">
-            <div class="card">
-              <div class="min not-active">
+            <div class="card day1">
+              <div class="min">
                 <div class="date">
                   <div class="day">
                     Mon,
@@ -561,10 +600,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -572,13 +611,21 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
@@ -587,7 +634,8 @@
                   <button class="more">More</button>
                 </div>
               </div>
-              <div class="max">
+              <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -606,24 +654,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -632,7 +680,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -640,7 +688,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -648,14 +696,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -673,7 +725,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
@@ -686,7 +742,7 @@
                 </p>
               </div>
             </div>
-            <div class="card">
+            <div class="card day2">
               <div class="min">
                 <div class="date">
                   <div class="day">
@@ -703,10 +759,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -714,22 +770,31 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
-                    Delectus, culpa, magni.
+                    Lorem ipsum dolor.
                   </p>
                   <button class="more">More</button>
                 </div>
               </div>
               <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -748,24 +813,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -774,7 +839,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -782,7 +847,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -790,14 +855,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -815,7 +884,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
@@ -828,7 +901,7 @@
                 </p>
               </div>
             </div>
-            <div class="card">
+            <div class="card day3">
               <div class="min">
                 <div class="date">
                   <div class="day">
@@ -845,10 +918,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -856,22 +929,31 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
-                    Sit, dolorem, minima!
+                    Lorem ipsum dolor.
                   </p>
                   <button class="more">More</button>
                 </div>
               </div>
               <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -890,24 +972,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -916,7 +998,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -924,7 +1006,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -932,14 +1014,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -957,7 +1043,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
@@ -970,7 +1060,7 @@
                 </p>
               </div>
             </div>
-            <div class="card">
+            <div class="card day4">
               <div class="min">
                 <div class="date">
                   <div class="day">
@@ -987,10 +1077,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -998,22 +1088,31 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
-                    Reiciendis, iusto eveniet.
+                    Lorem ipsum dolor.
                   </p>
                   <button class="more">More</button>
                 </div>
               </div>
               <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -1032,24 +1131,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -1058,7 +1157,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -1066,7 +1165,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -1074,14 +1173,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -1099,7 +1202,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
@@ -1112,7 +1219,7 @@
                 </p>
               </div>
             </div>
-            <div class="card">
+            <div class="card day5">
               <div class="min">
                 <div class="date">
                   <div class="day">
@@ -1129,10 +1236,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -1140,22 +1247,31 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
-                    Cumque odio, dolores?
+                    Lorem ipsum dolor.
                   </p>
                   <button class="more">More</button>
                 </div>
               </div>
               <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -1174,24 +1290,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -1200,7 +1316,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10%
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -1208,7 +1324,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65%
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -1216,14 +1332,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -1241,7 +1361,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
@@ -1254,7 +1378,7 @@
                 </p>
               </div>
             </div>
-            <div class="card">
+            <div class="card day6">
               <div class="min">
                 <div class="date">
                   <div class="day">
@@ -1271,10 +1395,10 @@
                   </div>
                   <div class="temp">
                     <div class="high">
-                      High 56°C
+                      High <span class="value celsius">56°C</span>
                     </div>
                     <div class="low">
-                      Low 56°C
+                      Low <span class="value celsius">56°C</span>
                     </div>
                   </div>
                   <div class="sun">
@@ -1282,22 +1406,31 @@
                       <p class="title">
                         sun rise
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                     <div class="sun-set sun-state">
                       <p class="title">
                         sun set
                       </p>
-                      <time class="time">12<span class="colon">:</span>00<span class="indicator">PM</span></time>
+                      <time class="time">
+                        <span class="hour">12</span><span
+                          class="colon">:</span><span class="minute">00</span>
+                        <span class="indicator">PM</span>
+                      </time>
                     </div>
                   </div>
                   <p class="precipitation">
-                    Repudiandae, quia, quod?
+                    Lorem ipsum dolor.
                   </p>
                   <button class="more">More</button>
                 </div>
               </div>
               <div class="max not-active">
+                <button class="less">Less</button>
                 <div class="main">
                   <div class="date">
                     <span class="day">
@@ -1316,24 +1449,24 @@
                     Rainy
                   </div>
                   <div class="temp">
-                    <p class="main">
-                      34°C
+                    <p class="main celsius">
+                      34°F
                     </p>
                     <div class="support">
                       <div class="high temp">
                         <p class="title">
                           High
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                       <div class="low temp">
                         <p class="title">
                           Low
                         </p>
-                        <div class="value">
-                          34°C
+                        <div class="number">
+                          <span class="value celsius">34°C</span>
                         </div>
                       </div>
                     </div>
@@ -1342,7 +1475,7 @@
                 <div class="meta">
                   <div class="card1">
                     <div class="value">
-                      10 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Chance of Rain
@@ -1350,7 +1483,7 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      65 <span class="sign">%</span>
+                      <span class="number">10</span><span class="sign">%</span>
                     </div>
                     <p class="type">
                       Humidity
@@ -1358,14 +1491,18 @@
                   </div>
                   <div class="card1">
                     <div class="value">
-                      8 <span class="sign">mph</span>
+                      <span class="number">10</span><span class="sign">mph</span>
                     </div>
                     <p class="type">
                       Wind Speed
                     </p>
                   </div>
                   <div class="card2 sun-rise">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun rise" class="icon">
                     <p class="type">
@@ -1383,7 +1520,11 @@
                     </p>
                   </div>
                   <div class="card2 sun-set">
-                    <time class="time">12<span class="colon">:</span>56 <span class="indicator">PM</span></time>
+                    <time class="time">
+                      <span class="hour">12</span><span
+                      class="colon">:</span><span class="minute">56</span><span
+                      class="indicator">PM</span> 
+                    </time>
                     <img src="/assets/gif/hourly-forecast.gif" alt="Icon for
                     describing sun set" class="icon">
                     <p class="type">
