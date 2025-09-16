@@ -3,12 +3,23 @@ import {
   animations,
   heroFirstAnimation
 } from './animations.js';
-import store from '../store/store.js';
+import { mainTempSection } from './sectionGenerator.js';
+
+const weather = ()=>{
+  const weatherSection = document.querySelector('.weather');
+  weatherSection.querySelector('.weather-heading').remove();
+  weatherSection.querySelector('.weather-card').remove();
+  weatherSection.querySelector('.weather-suggestion').remove();
+  weatherSection.querySelector('.weather-condition').remove();
+  
+  weatherSection.innerText = mainTempSection();
+}
 
 export const initApp = ()=> {
   animations();
   firstScrollAnimations();
   heroFirstAnimation();
+  weather();
 
   // current time
   setInterval(()=> {

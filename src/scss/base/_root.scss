@@ -14,6 +14,7 @@
   --head-glass: #{map.get($dark,head-glass)};
   --head-pre: #{map.get($dark,head-pre)};
   --head-sec: #{map.get($dark,head-sec)};
+  --logo-back: transparent;
   --nav-back: #{map.get($dark,nav-back)};
   --nav-link: #{map.get($dark,nav-link)};
   --nav-up: #{lighten(map.get($dark, nav-back),5%)};
@@ -67,6 +68,7 @@
   --head-glass: #{map.get($light,head-glass)};
   --head-pre: #{map.get($light,head-pre)};
   --head-sec: #{map.get($light,head-sec)};
+  --logo-back: #141e30;
   --nav-back: #{map.get($light,nav-back)};
   --nav-link: #{map.get($light,nav-link)};
   --nav-up: #{darken(map.get($light, nav-back),15%)};
